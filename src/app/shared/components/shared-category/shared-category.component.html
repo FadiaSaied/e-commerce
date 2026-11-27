@@ -1,0 +1,18 @@
+<a
+  [routerLink]="['/category', category()._id, category().slug]"
+  class="group flex flex-col items-center rounded-xl border border-gray-100 bg-white p-3 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+>
+  <div class="size-20 sm:size-24 overflow-hidden rounded-full border border-gray-100 shadow-sm">
+    <img
+      [src]="category().image"
+      [alt]="category().name"
+      class="h-full w-full rounded-full object-cover transition duration-500 group-hover:scale-110"
+    />
+  </div>
+
+  <h3
+    class="mt-2 line-clamp-1 text-sm font-semibold text-secondary transition group-hover:text-primary"
+  >
+    {{ category().name }}
+  </h3>
+</a>

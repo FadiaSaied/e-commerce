@@ -1,0 +1,326 @@
+@defer {
+  <app-slider></app-slider>
+}
+<app-site-info></app-site-info>
+
+<section class="pt-18 pb-12">
+  <div class="container px-4">
+    <!-- Section Header -->
+    <div class="mb-6 flex items-center justify-between">
+      <app-title-of-sections title="Shop By" highlight="Categories"></app-title-of-sections>
+
+      <a
+        routerLink="/categories"
+        class="text-sm font-semibold text-primary transition hover:text-green-700"
+      >
+        View All Categories
+        <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <!-- Categories -->
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 mt-15">
+      @for (category of allCategories(); track category._id) {
+        <app-shared-category [category]="category"></app-shared-category>
+      }
+    </div>
+  </div>
+</section>
+<section>
+  <div class="container px-4 pb-4">
+    <div class="grid md:grid-cols-2 gap-4 pt-8">
+      <div
+        class="relative overflow-hidden rounded-2xl bg-linear-to-br from-[#12a664] to-[#088a50] p-8 text-white shadow-lg"
+      >
+        <div class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-[2px]"></div>
+        <div
+          class="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-black/5 blur-[2px]"
+        ></div>
+
+        <div class="relative z-10 flex flex-col h-full">
+          <div
+            class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-sm font-medium mb-4 backdrop-blur-sm"
+          >
+            <i class="fa-solid fa-fire text-orange-400"></i> Deal of the Day
+          </div>
+
+          <h2 class="text-3xl font-bold mb-2 tracking-tight">Fresh Organic Fruits</h2>
+          <p class="text-white/90 text-sm mb-6">Get up to 40% off on selected organic fruits</p>
+
+          <div class="flex items-center gap-3 mb-8">
+            <span class="text-3xl font-extrabold tracking-tight">40% OFF</span>
+            <span class="text-sm text-white/90 mt-1">
+              Use code: <span class="font-bold text-white tracking-wide">ORGANIC40</span>
+            </span>
+          </div>
+
+          <div class="mt-auto">
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#088a50] transition hover:bg-gray-100 shadow-sm"
+            >
+              Shop Now
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="relative overflow-hidden rounded-2xl bg-linear-to-br from-[#ff8736] via-[#fe5c4e] to-[#ff2b6b] p-8 text-white shadow-lg"
+      >
+        <div class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-[2px]"></div>
+        <div
+          class="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-black/5 blur-[2px]"
+        ></div>
+
+        <div class="relative z-10 flex flex-col h-full">
+          <div
+            class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-sm font-medium mb-4 backdrop-blur-sm"
+          >
+            <i class="fa-solid fa-hand-sparkles text-yellow-300"></i> New Arrivals
+          </div>
+
+          <h2 class="text-3xl font-bold mb-2 tracking-tight">Exotic Vegetables</h2>
+          <p class="text-white/90 text-sm mb-6">
+            Discover our latest collection of premium vegetables
+          </p>
+
+          <div class="flex items-center gap-3 mb-8">
+            <span class="text-3xl font-extrabold tracking-tight">25% OFF</span>
+            <span class="text-sm text-white/90 mt-1">
+              Use code: <span class="font-bold text-white tracking-wide">FRESH25</span>
+            </span>
+          </div>
+
+          <div class="mt-auto">
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#f25c4e] transition hover:bg-gray-100 shadow-sm"
+            >
+              Explore Now
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<app-products-section></app-products-section>
+
+<section class="py-8 sm:py-10 lg:py-12">
+  <div class="container mx-auto px-4 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <div
+        class="flex flex-col items-stretch justify-between gap-6 rounded-3xl border border-[#E3F2E9] bg-[#F4FBF7] p-5 shadow-sm sm:gap-8 sm:p-7 md:p-9 lg:flex-row lg:gap-10 lg:p-10 xl:p-12"
+      >
+        <!-- Newsletter Section -->
+        <div class="flex min-w-0 flex-1 flex-col justify-between space-y-6 md:space-y-7">
+          <!-- Newsletter Header -->
+          <div class="flex items-center gap-3">
+            <div class="rounded-2xl bg-[#0BB37A] p-3 text-white shadow-md shadow-[#0bb37a]/20">
+              <svg
+                class="h-6 w-6"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+                ></path>
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+              </svg>
+            </div>
+
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#0BB37A]">
+                NEWSLETTER
+              </span>
+              <span class="text-xs font-medium text-gray-500"> 50,000+ subscribers </span>
+            </div>
+          </div>
+
+          <!-- Newsletter Content -->
+          <div class="space-y-3">
+            <h2 class="text-xl font-extrabold leading-tight text-[#111928] sm:text-2xl lg:text-3xl">
+              Get the Freshest Updates
+            </h2>
+
+            <h2 class="text-xl font-extrabold leading-tight text-[#0BB37A] sm:text-2xl lg:text-3xl">
+              Delivered Free
+            </h2>
+
+            <p class="max-w-lg text-sm font-medium leading-relaxed text-gray-500 sm:text-base">
+              Weekly recipes, seasonal offers & exclusive member perks.
+            </p>
+          </div>
+
+          <!-- Newsletter Benefits -->
+          <div class="flex flex-wrap gap-2 sm:gap-3">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-gray-100 bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow-sm transition-colors hover:bg-gray-50 sm:px-4 sm:text-sm"
+            >
+              <span class="font-bold text-emerald-500">🌱</span>
+              Fresh Picks Weekly
+            </span>
+
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-gray-100 bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow-sm transition-colors hover:bg-gray-50 sm:px-4 sm:text-sm"
+            >
+              <span class="font-bold text-emerald-500">🚚</span>
+              Free Delivery Codes
+            </span>
+
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-gray-100 bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow-sm transition-colors hover:bg-gray-50 sm:px-4 sm:text-sm"
+            >
+              <span class="font-bold text-emerald-500">🏷️</span>
+              Members-Only Deals
+            </span>
+          </div>
+
+          <!-- Newsletter Subscription Form -->
+          <div class="space-y-2">
+            <form class="flex w-full max-w-xl flex-col gap-3 sm:flex-row">
+              <div class="relative min-w-0 flex-1">
+                <input
+                  type="email"
+                  id="email"
+                  class="block w-full rounded-2xl border border-gray-200 bg-white p-3.5 text-sm text-gray-900 shadow-sm focus:border-[#0BB37A] focus:ring-[#0BB37A] sm:p-4"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0BB37A] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#0BB37A]/20 transition-all duration-200 hover:bg-[#099A69] focus:ring-4 focus:ring-[#0BB37A]/30 sm:w-auto sm:px-6 sm:py-4 sm:text-base"
+              >
+                Subscribe
+
+                <svg
+                  class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  ></path>
+                </svg>
+              </button>
+            </form>
+
+            <p class="flex items-center gap-1 pl-1 text-xs font-medium text-gray-400">
+              <span class="text-amber-400">✨</span>
+              Unsubscribe anytime. No spam, ever.
+            </p>
+          </div>
+        </div>
+
+        <!-- Vertical Divider -->
+        <div class="hidden w-px self-stretch bg-gray-200 lg:block"></div>
+
+        <!-- Mobile App Download Card -->
+        <div
+          class="relative flex w-full flex-col justify-between space-y-6 overflow-hidden rounded-3xl bg-[#1B252C] p-5 shadow-xl sm:p-7 lg:max-w-sm xl:max-w-md"
+        >
+          <!-- Background Decorative Effect -->
+          <div
+            class="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-[#0BB37A]/10 blur-2xl"
+          ></div>
+
+          <!-- App Card Content -->
+          <div class="relative space-y-4">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-[#0BB37A]/20 bg-[#0BB37A]/10 px-3 py-1.5 text-xs font-bold text-[#2EE59D]"
+            >
+              📱 MOBILE APP
+            </span>
+
+            <h3 class="text-lg font-extrabold leading-tight text-white sm:text-xl">
+              Shop Faster on Our App
+            </h3>
+
+            <p class="text-sm leading-relaxed text-gray-400 sm:text-base">
+              Get app-exclusive deals & 15% off your first order.
+            </p>
+          </div>
+
+          <!-- App Store and Google Play Buttons -->
+          <div class="relative space-y-3">
+            <!-- App Store Button -->
+            <a
+              href="#"
+              class="group flex items-center gap-3 rounded-2xl border border-gray-700/30 bg-[#243039] p-3.5 transition-all duration-200 hover:bg-[#2C3B46] sm:p-4"
+            >
+              <svg
+                class="h-7 w-7 shrink-0 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.51-.64.73-1.2 1.88-1.05 2.99 1.12.09 2.27-.56 3-1.44z"
+                />
+              </svg>
+
+              <div class="min-w-0 text-left">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                  DOWNLOAD ON
+                </p>
+                <p
+                  class="text-base font-bold leading-tight text-white transition-colors group-hover:text-emerald-400"
+                >
+                  App Store
+                </p>
+              </div>
+            </a>
+
+            <!-- Google Play Button -->
+            <a
+              href="#"
+              class="group flex items-center gap-3 rounded-2xl border border-gray-700/30 bg-[#243039] p-3.5 transition-all duration-200 hover:bg-[#2C3B46] sm:p-4"
+            >
+              <svg
+                class="h-7 w-7 shrink-0 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 3.14v17.72c0 .48.33.88.78.96l9.9-9.9L5.78 2.18c-.45.08-.78-.48-.78-.96zm12.33 8.86l3.29-1.9c.8-.46.8-1.2 0-1.67L17.33 6.5l-2.43 2.43 2.43 2.43zm-3.57 1.07l-2.43-2.43-9.1 9.1c.21.05.44.05.65-.07l10.88-6.28-.0002.0003zM6.05 2.5l10.88 6.28.01-.01L14.51 6.3 6.05 2.5z"
+                />
+              </svg>
+
+              <div class="min-w-0 text-left">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                  GET IT ON
+                </p>
+                <p
+                  class="text-base font-bold leading-tight text-white transition-colors group-hover:text-emerald-400"
+                >
+                  Google Play
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <!-- App Rating and Downloads -->
+          <div class="relative flex flex-wrap items-center gap-2 border-t border-gray-800/60 pt-4">
+            <div class="flex text-sm text-amber-400">★★★★★</div>
+
+            <span class="text-xs font-medium text-gray-400">
+              <strong class="text-white">4.9</strong>
+              · 100K+ downloads
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

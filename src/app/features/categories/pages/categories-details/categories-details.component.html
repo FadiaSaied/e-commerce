@@ -1,0 +1,64 @@
+@let categoryData = category();
+
+<section>
+  <app-shared-bg
+    [title]="categoryData.name"
+    [subTitle]="categoryData.name"
+    paraghraph="Browse products in"
+    [paraghraphCategory]="categoryData.name"
+  ></app-shared-bg>
+
+  <div class="container mx-auto py-10">
+    <div
+      class="mx-auto flex max-w-4xl flex-col gap-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition duration-300 hover:shadow-md sm:p-7 md:flex-row md:items-stretch"
+    >
+      <!-- Category Image -->
+      <div class="overflow-hidden rounded-xl bg-gray-50 md:w-2/5">
+        <img
+          [src]="categoryData.image"
+          [alt]="categoryData.name"
+          class="h-64 w-full object-cover transition duration-500 hover:scale-105 md:h-full md:min-h-80"
+        />
+      </div>
+
+      <!-- Category Details -->
+      <div class="flex flex-1 flex-col justify-center py-2 md:py-5">
+        <span class="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-400">
+          Category Details
+        </span>
+
+        <h1 class="mb-6 text-3xl font-bold text-secondary">
+          {{ categoryData.name }}
+        </h1>
+
+        <div class="space-y-5">
+          <!-- Slug -->
+          <div class="border-b border-gray-100 pb-4">
+            <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Slug</p>
+            <p class="text-sm font-medium text-gray-600">
+              {{ categoryData.slug }}
+            </p>
+          </div>
+
+          <!-- Created At -->
+          <div class="border-b border-gray-100 pb-4">
+            <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Added</p>
+            <p class="text-sm font-medium text-gray-600">
+              {{ categoryData.createdAt | date: 'MMM d, y' }}
+            </p>
+          </div>
+
+          <!-- Updated At -->
+          <div>
+            <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
+              Last Updated
+            </p>
+            <p class="text-sm font-medium text-gray-600">
+              {{ categoryData.updatedAt | date: 'MMM d, y' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

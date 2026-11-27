@@ -1,0 +1,15 @@
+<section class="py-4">
+  <app-shared-bg
+    title="All Products"
+    subTitle="
+   All Products"
+    paraghraph="Explore our complete product collection"
+  ></app-shared-bg>
+  <div class="container px-4 md:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 my-4">
+      @for (product of allProducts(); track product.id) {
+        <app-shared-card [product]="product"></app-shared-card>
+      }
+    </div>
+  </div>
+</section>
