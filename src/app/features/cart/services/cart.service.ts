@@ -38,7 +38,8 @@ export class CartService {
 
   creatCheckout(cartId: string, data: object): Observable<any> {
     return this.httpClient.post(
-      environment.baseUrl + `orders/checkout-session/${cartId}?url=http://localhost:4200`,
+      environment.baseUrl +
+        `orders/checkout-session/${cartId}?url=https://e-commerce-ruddy-nine-19.vercel.app`,
       data,
     );
   }
