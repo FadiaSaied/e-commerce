@@ -10,8 +10,4 @@ export class CategoryService {
   getAllCategories(): Observable<any> {
     return this.httpClient.get(environment.baseUrl + `categories`);
   }
-
-  getSpecificCategory(categoryId: string): Observable<any> {
-    return this.httpClient.get(environment.baseUrl + `categories/${categoryId}`);
-  }
 }

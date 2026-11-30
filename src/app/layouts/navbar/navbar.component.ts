@@ -6,6 +6,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../features/auth/services/auth.service';
 import { isPlatformBrowser } from '@angular/common';
 import { WishlistService } from '../../features/wishlist/sevices/wishlist.service';
+import { CategoryService } from '../../core/services/category.service';
+import { Category } from '../../core/models/product.interface';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -19,6 +21,9 @@ export class NavbarComponent implements OnInit {
   private readonly cartService = inject(CartService);
   private readonly pLATFORM_ID = inject(PLATFORM_ID);
   private readonly wishlistService = inject(WishlistService);
+  private readonly categoryService = inject(CategoryService);
+
+  allCategories = signal<Category[]>([]);
 
   isLogged = computed(() => this.authService.isLogged());
   isProfileMenuOpen = signal(false);
@@ -31,6 +36,7 @@ export class NavbarComponent implements OnInit {
     });
     this.getProducts();
     this.getProductsWishlist();
+    this.getAllCategories();
   }
 
   signOut(): void {
@@ -64,5 +70,13 @@ export class NavbarComponent implements OnInit {
         });
       }
     }
+  }
+
+  getAllCategories(): void {
+    this.categoryService.getAllCategories().subscribe({
+      next: (res) => {
+        this.allCategories.set(res.data);
+      },
+    });
   }
 }

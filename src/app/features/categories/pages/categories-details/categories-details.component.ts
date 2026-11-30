@@ -1,30 +1,31 @@
+import { Product } from './../../../../core/models/product.interface';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { CategoryService } from '../../../../core/services/category.service';
-
-import { DeCategory } from '../../../../core/models/de-category.interface';
-import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { SharedBgComponent } from '../../../../shared/ui/shared-bg/shared-bg.component';
+import { ProductService } from '../../../../core/services/product.service';
+import { SharedCardComponent } from '../../../../shared/components/shared-card/shared-card.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [DatePipe, SharedBgComponent],
+  imports: [SharedBgComponent, SharedCardComponent, RouterLink],
   selector: 'app-categories-details',
   styleUrl: './categories-details.component.css',
   templateUrl: './categories-details.component.html',
 })
 export class CategoriesDetailsComponent implements OnInit {
   private readonly categoryService = inject(CategoryService);
+  private readonly productService = inject(ProductService);
 
   id = input('');
-  category = signal<DeCategory>({} as DeCategory);
+  productaaByCategory = signal<Product[]>([]);
 
   ngOnInit(): void {
-    this.getCategory();
+    this.getProductsByCategory();
   }
-  getCategory(): void {
-    this.categoryService.getSpecificCategory(this.id()).subscribe({
+  getProductsByCategory(): void {
+    this.productService.getProductsByCategory(this.id()).subscribe({
       next: (res) => {
-        this.category.set(res.data);
+        this.productaaByCategory.set(res.data);
       },
     });
   }

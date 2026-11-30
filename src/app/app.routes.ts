@@ -57,7 +57,7 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'category/:id/:slug',
+    path: 'shop/category/:id/:slug',
     loadComponent: () =>
       import('./features/categories/pages/categories-details/categories-details.component').then(
         (m) => m.CategoriesDetailsComponent,
