@@ -37,7 +37,7 @@ export const routes: Routes = [
       import('./features/brands/pages/brands/brands.component').then((m) => m.BrandsComponent),
   },
   {
-    path: 'brand/:id',
+    path: 'shop/brand/:id/:slug',
     loadComponent: () =>
       import('./features/brands/pages/brand-details/brand-details.component').then(
         (m) => m.BrandDetailsComponent,

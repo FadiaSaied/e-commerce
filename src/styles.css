@@ -21,3 +21,100 @@ body {
   font-family: 'exo';
   font-weight: 300;
 }
+
+.ngx-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 35px;
+  padding: 0;
+}
+
+/* Pagination Items */
+.ngx-pagination li {
+  margin: 0 !important;
+}
+
+/* Page Buttons */
+.ngx-pagination a,
+.ngx-pagination .current {
+  min-width: 42px;
+  height: 42px;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px !important;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  transition: all 0.25s ease;
+}
+
+/* Active Page */
+.ngx-pagination .current {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+  border-color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.18);
+}
+
+/* Hover */
+.ngx-pagination a:hover {
+  background-color: #f0fdf4 !important;
+  color: var(--color-primary) !important;
+  border-color: #bbf7d0;
+  transform: translateY(-2px);
+}
+
+/* Next & Previous */
+.ngx-pagination .pagination-next a,
+.ngx-pagination .pagination-previous a {
+  padding: 0 18px;
+  border-radius: 50px !important;
+  font-weight: 500;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Next & Previous Hover */
+.ngx-pagination .pagination-next a:hover,
+.ngx-pagination .pagination-previous a:hover {
+  background-color: #f0fdf4 !important;
+  color: var(--color-primary) !important;
+  border-color: #bbf7d0;
+}
+
+/* Disabled */
+.ngx-pagination .disabled {
+  color: #cbd5e1 !important;
+  background-color: #f8fafc;
+  border-color: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .ngx-pagination {
+    gap: 4px;
+    margin-top: 25px;
+  }
+
+  .ngx-pagination a,
+  .ngx-pagination .current {
+    min-width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .ngx-pagination .pagination-next a,
+  .ngx-pagination .pagination-previous a {
+    padding: 0 10px;
+  }
+}

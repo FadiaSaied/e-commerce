@@ -2,7 +2,7 @@
   <div class="container px-4 md:px-6 lg:px-8">
     <app-title-of-sections title="Featured " highlight="Products"></app-title-of-sections>
     <div class="grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 my-4">
-      @for (product of allProducts().slice(0, 10); track product.id) {
+      @for (product of allProducts(); track product.id) {
         <app-shared-card [product]="product"></app-shared-card>
       }
     </div>

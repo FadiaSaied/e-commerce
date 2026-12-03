@@ -1,81 +1,106 @@
-<section class="min-h-screen bg-gray-50 py-12">
-  <div class="container mx-auto px-4">
-    <!-- Breadcrumb -->
-    <nav class="mb-8 flex flex-wrap items-center gap-2 text-sm text-gray-500">
-      <span routerLink="/" class="cursor-pointer transition-colors hover:text-primary"> Home </span>
+<section class="min-h-screen">
+  @let products = brand();
 
-      <i class="fa-solid fa-chevron-right text-xs"></i>
+  @if (products.length > 0) {
+    @let brandName = products[0].brand.name;
 
-      <span routerLink="/brands" class="cursor-pointer transition-colors hover:text-primary">
-        Brands
-      </span>
+    <app-shared-bg
+      [title]="brandName"
+      [subTitle]="brandName"
+      paraghraph="Shop products in "
+      [paraghraphCategory]="brandName"
+    ></app-shared-bg>
 
-      <i class="fa-solid fa-chevron-right text-xs"></i>
+    <div class="container mx-auto px-4 md:px-6 lg:px-8">
+      <!-- Active Filters -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">
+        <div class="flex items-center gap-2 text-gray-700 font-medium">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 .8 1.6l-6.8 9.067V20a1 1 0 0 1-1.447.894l-3-1.5A1 1 0 0 1 9 18.5v-4.833L2.2 4.6A1 1 0 0 1 3 4z"
+            />
+          </svg>
+          <span>Active Filters:</span>
+        </div>
 
-      <span class="font-semibold text-primary"> {{ brand().name }} </span>
-    </nav>
-
-    <!-- Brand Card -->
-    <div class="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
-      <div class="grid items-center gap-8 p-6 md:grid-cols-[280px_1fr] md:p-10">
-        <!-- Brand Image -->
-        <div
-          class="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-gray-50 p-8"
+        <span
+          class="inline-flex items-center gap-1.5 bg-[#d1fae5] text-[#047857] px-3 py-1 rounded-full text-xs sm:text-sm font-medium"
         >
-          <img [src]="brand().image" [alt]="brand().name" class="h-full w-full object-contain" />
-        </div>
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 20 20">
+            <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+          </svg>
 
-        <!-- Brand Info -->
-        <div>
-          <span
-            class="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold text-primary"
+          <span>{{ brandName }}</span>
+
+          <button
+            type="button"
+            routerLink="/brands"
+            aria-label="Remove category filter"
+            class="ml-0.5 hover:text-[#064e3b] focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
           >
-            <i class="fa-solid fa-circle-check"></i>
-            Official Brand
-          </span>
-
-          <h1 class="mb-4 text-3xl font-extrabold text-secondary md:text-4xl">
-            {{ brand().name }}
-          </h1>
-          <div class="mb-5 mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm">
-            <p class="flex items-center gap-2 text-gray-500">
-              <i class="fa-regular fa-calendar-plus text-primary"></i>
-              <span>Added:</span>
-              <span class="font-semibold text-secondary">
-                {{ brand().createdAt | date: 'MMM d, y' }}
-              </span>
-            </p>
-
-            <p class="flex items-center gap-2 text-gray-500">
-              <i class="fa-solid fa-clock-rotate-left text-primary"></i>
-              <span>Last Updated:</span>
-              <span class="font-semibold text-secondary">
-                {{ brand().updatedAt | date: 'MMM d, y' }}
-              </span>
-            </p>
-          </div>
-
-          <p class="max-w-xl text-sm leading-7 text-gray-500 sm:text-base sm:leading-8">
-            Explore our exclusive collection from this brand. Discover quality products and find
-            your favorite items with great deals and amazing offers.
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <span
-              class="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-secondary"
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
             >
-              <i class="fa-solid fa-tag mr-2 text-primary"></i>
-              Premium Quality
-            </span>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </span>
 
-            <span
-              class="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-secondary"
-            >
-              <i class="fa-solid fa-star mr-2 text-primary"></i>
-              Exclusive Collection
-            </span>
-          </div>
-        </div>
+        <button
+          routerLink="/brands"
+          type="button"
+          class="text-gray-600 hover:text-gray-900 underline underline-offset-4 text-xs sm:text-sm transition-colors cursor-pointer"
+        >
+          Clear all
+        </button>
       </div>
+
+      <!-- Products Count -->
+      <p class="mt-4 text-xs sm:text-sm text-gray-500">Showing {{ products.length }} products</p>
     </div>
+  }
+
+  <!-- Products Grid -->
+  <div class="container mx-auto px-4 md:px-6 lg:px-8">
+    @if (products.length > 0) {
+      <div
+        class="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 my-6"
+      >
+        @for (product of products; track product.id) {
+          <app-shared-card [product]="product"></app-shared-card>
+        }
+      </div>
+    } @else {
+      <!-- Empty State -->
+      <div class="flex flex-col items-center justify-center text-center py-16 sm:py-20 px-4">
+        <div
+          class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#e9ecef] flex items-center justify-center mb-5"
+        >
+          <svg class="w-8 h-8 sm:w-9 sm:h-9 text-[#868e96]" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12.378 1.602a.75.75 0 00-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03zM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 00.372-.648V7.93zM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 00.372.648l8.628 5.033z"
+            />
+          </svg>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-bold text-gray-900 mb-2">No Products Found</h2>
+
+        <p class="text-sm sm:text-base text-gray-500 max-w-md mb-6">
+          No products are currently available in this brand. Explore our brands to discover more
+          products.
+        </p>
+
+        <a
+          routerLink="/brands"
+          class="inline-flex items-center justify-center bg-[#16a34a] hover:bg-[#15803d] active:scale-95 text-white font-medium text-sm sm:text-base px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg shadow-sm transition-all duration-200"
+        >
+          View All Brands
+        </a>
+      </div>
+    }
   </div>
 </section>

@@ -8,7 +8,9 @@ export interface Product {
   slug: string;
   description: string;
   quantity: number;
+  priceAfterDiscount?: number;
   price: number;
+  availableColors: any[];
   imageCover: string;
   category: Category;
   brand: Category;

@@ -7,8 +7,8 @@ import { environment } from '../../../environments/environment';
 export class ProductService {
   private readonly httpClient = inject(HttpClient);
 
-  getAllProducts(): Observable<any> {
-    return this.httpClient.get(environment.baseUrl + `products`);
+  getAllProducts(pageNumber: number): Observable<any> {
+    return this.httpClient.get(environment.baseUrl + `products?page=${pageNumber}&limit=10`);
   }
 
   getspecificProduct(productId: string): Observable<any> {
@@ -17,5 +17,9 @@ export class ProductService {
 
   getProductsByCategory(categoryId: string): Observable<any> {
     return this.httpClient.get(environment.baseUrl + `products?category=${categoryId}`);
+  }
+
+  getProductsByBrand(brandId: string): Observable<any> {
+    return this.httpClient.get(environment.baseUrl + `products?brand=${brandId}`);
   }
 }

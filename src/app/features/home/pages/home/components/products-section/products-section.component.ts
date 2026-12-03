@@ -20,8 +20,8 @@ export class ProductsSectionComponent implements OnInit {
     this.getAllProducts();
   }
 
-  getAllProducts(): void {
-    this.productService.getAllProducts().subscribe({
+  getAllProducts(pageNumber: number = 1): void {
+    this.productService.getAllProducts(pageNumber).subscribe({
       next: (res) => {
         this.allProducts.set(res.data);
       },

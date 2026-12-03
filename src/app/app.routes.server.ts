@@ -49,7 +49,7 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
   {
-    path: 'brand/:id',
+    path: 'shop/brand/:id/:slug',
     renderMode: RenderMode.Server,
   },
   {
